@@ -13,21 +13,28 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  # The tool is built once, and every map is then made on a machine of its own.
+  tool:
     runs-on: ubuntu-latest
-    # The first run reads the whole past of T3 Code. Later runs find what it read in the cache.
-    timeout-minutes: 340
+    outputs:
+      maps: ${{ steps.maps.outputs.maps }}
+      tool: ${{ steps.maps.outputs.tool }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Get Live Documentation
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: jfjordanfarr/Live-Documentation
           ref: main
           path: live-documentation
+          # Its record of how it was made holds almost 2 GB of pictures, which nothing here needs.
+          sparse-checkout: |
+            /*
+            !/AI-Agent-Workspace/
+          sparse-checkout-cone-mode: false
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version-file: live-documentation/.nvmrc
           cache: npm
@@ -37,44 +44,119 @@ jobs:
         working-directory: live-documentation
         run: npm ci --ignore-scripts && npm run build
 
-      - name: Restore what was read of each history
-        id: read
-        uses: actions/cache/restore@v4
-        with:
-          path: |
-            work/*/.live-documentation/history
-          key: histories-${{ hashFiles('examples.json') }}-${{ github.run_id }}
-          restore-keys: |
-            histories-${{ hashFiles('examples.json') }}-
-            histories-
+      - id: maps
+        name: Say which maps there are
+        run: |
+          echo "maps=$(node build.mjs --names)" >> "$GITHUB_OUTPUT"
+          echo "tool=$(cat live-documentation/dist/cli/live-documentation.cjs live-documentation/dist/cli/assets/manifest.json | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
 
-      - name: Build the maps
-        run: node build.mjs
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tool
+          path: |
+            live-documentation/dist/cli
+            live-documentation/.nvmrc
+          include-hidden-files: true
+          retention-days: 1
+
+  map:
+    needs: tool
+    name: ${{ matrix.map.name }}
+    runs-on: ubuntu-latest
+    # The first run reads all of a project's past, which takes hours for the longest. Later runs find what it read.
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        map: ${{ fromJSON(needs.tool.outputs.maps) }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # Neither the map's own files nor the tool have changed since it was made last: then it is as it was.
+      - id: made
+        uses: actions/cache@v6
+        with:
+          path: site/${{ matrix.map.name }}.html
+          key: map-${{ matrix.map.name }}-${{ matrix.map.made }}-${{ needs.tool.outputs.tool }}
+
+      - if: steps.made.outputs.cache-hit != 'true'
+        uses: actions/download-artifact@v8
+        with:
+          name: tool
+          path: live-documentation
+
+      - if: steps.made.outputs.cache-hit != 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: live-documentation/.nvmrc
+
+      - id: read
+        if: steps.made.outputs.cache-hit != 'true'
+        name: Find what was read of its past
+        uses: actions/cache/restore@v6
+        with:
+          path: work/${{ matrix.map.name }}/.live-documentation/history
+          key: past-${{ matrix.map.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: past-${{ matrix.map.name }}-
+
+      - if: steps.made.outputs.cache-hit != 'true'
+        name: Make the map
+        run: node build.mjs ${{ matrix.map.name }}
         env:
           LIVE_DOCUMENTATION: ${{ github.workspace }}/live-documentation
 
-      - name: Keep what was read of each history
-        if: always()
-        uses: actions/cache/save@v4
+      # Also where it was stopped on the way: the next run goes on from there.
+      - if: always() && steps.made.outputs.cache-hit != 'true' && steps.read.outputs.cache-primary-key
+        name: Keep what was read of its past
+        uses: actions/cache/save@v6
         with:
-          path: |
-            work/*/.live-documentation/history
+          path: work/${{ matrix.map.name }}/.live-documentation/history
           key: ${{ steps.read.outputs.cache-primary-key }}
 
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
-          path: site
+          name: map-${{ matrix.map.name }}
+          path: site/${{ matrix.map.name }}.html
+          retention-days: 1
 
   publish:
-    needs: build
+    needs: [tool, map]
+    # A map that could not be made is left out, and does not keep the others back.
+    if: ${{ !cancelled() && needs.tool.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.publish.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: tool
+          path: live-documentation
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: live-documentation/.nvmrc
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: map-*
+          path: site
+          merge-multiple: true
+
+      - name: Write the page that lists them
+        run: node build.mjs --index
+        env:
+          LIVE_DOCUMENTATION: ${{ github.workspace }}/live-documentation
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
       - id: publish
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

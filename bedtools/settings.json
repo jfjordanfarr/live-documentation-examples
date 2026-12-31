@@ -1,0 +1,13 @@
+{
+  "board": "board.md",
+  "exclude": [
+    "board.md", "data/**", "genomes/**",
+    "test/**/*.sam", "test/**/*.out", "test/**/*.txt", "test/**/*.cram", "test/**/*.vcf", "test/**/*.fa", "test/**/*.fq", "test/**/*.fai",
+    "test/**/*.tst", "test/**/*.bam", "test/**/*.csi", "test/**/*.expected", "test/**/*.bed", "test/**/*.err", "test/**/*.reg", "test/**/*.bai",
+    "test/**/*.gff", "test/**/*.tab", "test/**/*.txt-l", "test/**/*.samples", "test/**/*.cmd", "test/**/*.chk", "test/**/*.hdr", "test/**/*.genome",
+    "test/**/*.gz", "test/**/*.bcf", "test/**/*.tbi", "test/**/*.gzi", "test/**/*.crai", "test/**/*.gtf", "test/**/*.ref", "test/**/*.tsv",
+    "test/**/*.csv", "test/**/*.ped", "test/**/*.list", "test/**/*.gen", "test/**/*.hap", "test/**/*.haps", "test/**/*.chain", "test/**/*.legend",
+    "test/**/*.bamstat", "test/**/*.gff3", "test/**/*.smpl", "test/**/*.ploidy", "test/**/*.pairs", "test/**/*.fq2", "test/**/*.bed12", "test/**/*.RData",
+    "test/**/*.Rhistory", "test/**/*.genomesize", "test/**/*.fasta", "test/**/*.tmp", "test/**/*.1", "test/**/*.2"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "board": "board.md",
+  "exclude": [
+    "board.md",
+    "**/*.resx",
+    "src/BugNET_WAP/Scripts/ckeditor/**"
+  ]
+}

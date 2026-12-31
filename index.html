@@ -2,18 +2,30 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maps made with Live Documentation</title>
+<title>Programs to walk into</title>
+<meta name="description" content="Maps of programs people use, each a single file to open, walk into and keep.">
 <style>
-  :root { color-scheme: dark; } body { margin: 0; min-height: 100vh; display: grid; place-content: center; padding: 32px 20px; box-sizing: border-box; background: #0f1013; color: #e8e9ec; font: 16px/1.5 system-ui, sans-serif; }
-  main { max-width: 720px; } h1 { font-size: 26px; margin: 0 0 6px; } p { margin: 0 0 24px; color: #b4b7bf; } ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-  li > a { display: block; padding: 18px 20px; border: 1px solid #3a3d45; border-radius: 12px; background: #1a1c21; color: inherit; text-decoration: none; } li > a:hover, li > a:focus-visible { border-color: #7cc7f0; } strong { display: block; font-size: 18px; } span { color: #b4b7bf; }
-  small { display: block; margin: 6px 20px 0; color: #9a9da6; } small a, p a { color: #7cc7f0; }
+  :root { color-scheme: light dark; --page: #dde0e5; --card: #f7f8fa; --line: #c3c8d0; --words: #1c2430; --quiet: #566070; --link: #0b5c94; }
+  @media (prefers-color-scheme: dark) { :root { --page: #14161a; --card: #1d2026; --line: #363a43; --words: #e8e9ec; --quiet: #a4a9b4; --link: #7cc7f0; } }
+  * { box-sizing: border-box; } body { margin: 0; background: var(--page); color: var(--words); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 56px 24px 72px; } h1 { margin: 0 0 10px; font-size: clamp(30px, 5vw, 44px); line-height: 1.12; letter-spacing: -0.02em; } h2 { margin: 48px 0 16px; font-size: 21px; }
+  .first { max-width: 40em; margin: 0; font-size: 19px; } .first + .first { margin-top: 12px; } a { color: var(--link); } a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 6px; }
+  ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 26px 22px; margin: 0; padding: 0; list-style: none; }
+  .map { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: inherit; text-decoration: none; transition: border-color 0.15s, translate 0.15s; } .map:hover { border-color: var(--link); translate: 0 -2px; }
+  .map { position: relative; } .map img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; } .map .inside { position: absolute; inset: 0 0 auto; opacity: 0; transition: opacity 0.35s; } .map:is(:hover, :focus-visible) .inside { opacity: 1; } .map strong { display: block; padding: 14px 18px 2px; font-size: 19px; } .map span { display: block; padding: 0 18px 16px; } small { display: block; margin: 8px 18px 0; color: var(--quiet); font-size: 13px; }
+  .own { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 30px; padding: 20px 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); } .own p { flex: 1 1 24em; margin: 0; }
+  .take { display: inline-block; padding: 11px 20px; border-radius: 10px; background: var(--link); color: var(--card); font-weight: 600; text-decoration: none; }
+  footer { margin-top: 56px; color: var(--quiet); font-size: 14px; } @media (prefers-reduced-motion: reduce) { .map, .map .inside { transition: none; } }
 </style>
 <main>
-  <h1>Maps to walk through</h1>
-  <p>Each opens on its World Map. Go in through a wall, down to a file, and out again. Made with <a href="https://github.com/jfjordanfarr/Live-Documentation">Live Documentation</a>.</p>
-  <ul>
+  <h1>Programs to walk into</h1>
+  <p class="first">Here is what the files of some programs look like, what they have to do with one another, and how they grew. A white building is a part of a program, and the balls inside it are its files.</p>
+  <p class="first">Turn the mouse wheel over a building to go in, and back to come out. Press play at the bottom, and years go by in three minutes.</p>
+  <div class="own">
+    <p><b>Your own files too:</b> take the empty one, open it in Chrome or Edge and give it a folder. It reads the folder on your computer and sends nothing anywhere.</p>
+    <a class="take" href="./live-documentation-scanner.html" download>Take the empty one<!-- size of the scanner --></a>
+  </div>
 <!-- examples -->
-  </ul>
+  <footer>These maps are unofficial: the projects didn't make them, aren't connected with them and don't endorse them. Made with <a href="https://github.com/jfjordanfarr/Live-Documentation">Live Documentation</a>, <a href="https://github.com/jfjordanfarr/live-documentation-examples">this is how</a>.</footer>
 </main>
 </html>

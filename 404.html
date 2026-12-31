@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not here</title>
+<style>body { margin: 0; min-height: 100vh; display: grid; place-content: center; background: #dde0e5; color: #1c2430; font: 17px/1.5 system-ui, sans-serif; text-align: center; } a { color: #0b5c94; } @media (prefers-color-scheme: dark) { body { background: #14161a; color: #e8e9ec; } a { color: #7cc7f0; } }</style>
+<p>There is no map at this address. <a href="./">Here are those there are.</a></p>
+<script>
+  // Until December 31, 2026 every map lay in a folder of its own, and two of them have given way to others.
+  const [, site, name] = location.pathname.split("/"), now = { payments: "online-boutique.html", "how-it-moves": "https://jfjordanfarr.github.io/Live-Documentation/?scene" }[name] ?? (name === "t3code" ? "t3code.html" : null);
+  document.querySelector("a").href = `/${site}/`; if (now) location.replace(now.startsWith("https:") ? now : `/${site}/${now}${location.search}`);
+</script>
+</html>

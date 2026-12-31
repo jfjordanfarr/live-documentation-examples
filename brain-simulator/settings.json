@@ -1,0 +1,7 @@
+{
+  "board": "board.md",
+  "exclude": [
+    "board.md",
+    "BrainSimulator/TestImages/**"
+  ]
+}

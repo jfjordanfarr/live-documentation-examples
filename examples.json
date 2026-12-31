@@ -1,35 +1,271 @@
 [
   {
-    "name": "t3code",
-    "title": "T3 Code, an unofficial map",
-    "about": "12,308 files in 15 parts, and how they grew from February to December 2026.",
-    "source": "https://github.com/pingdotgg/t3code.git",
-    "commit": "252943f04ccfa42489759c58759fb35a6411de43",
-    "history": "week",
-    "licence": "MIT, (c) 2026 T3 Tools Inc. Not affiliated with, endorsed by or maintained by T3 Tools, Inc."
-  },
-  {
-    "name": "payments",
-    "title": "A payment, there and back",
-    "about": "Six small systems in C#, SQL and JavaScript, and the way of one payment through them.",
-    "source": "https://github.com/jfjordanfarr/Live-Documentation.git",
-    "commit": "f74b9bf30c335883499d7a71b100fc1691094a8f",
-    "folder": "tests/integration/programs/csharp/estate",
-    "licence": "MIT",
-    "paths": [
-      "/tests/integration/programs/csharp/estate/"
+    "title": "What people use",
+    "maps": [
+      {
+        "name": "t3code",
+        "title": "T3 Code",
+        "about": "You tell it what you want built, and coding agents such as Claude, Codex or Cursor write it. It runs on a computer, a phone and in the browser.",
+        "languages": [
+          "TypeScript"
+        ],
+        "source": "https://github.com/pingdotgg/t3code.git",
+        "commit": "252943f04ccfa42489759c58759fb35a6411de43",
+        "history": "week",
+        "licence": "MIT, (c) 2026 T3 Tools Inc."
+      },
+      {
+        "name": "nvda",
+        "title": "NVDA",
+        "about": "Reads the screen aloud, or prints it in braille, for people who can't see it. It is free, and it runs on Windows.",
+        "languages": [
+          "Python",
+          "C++"
+        ],
+        "source": "https://github.com/nvaccess/nvda.git",
+        "commit": "546abb2e154f94c2fdba4d543a3896417cfe0646",
+        "history": "month",
+        "licence": "GPL 2 or later, with exceptions"
+      },
+      {
+        "name": "bugnet",
+        "title": "BugNET",
+        "about": "A website where a team writes down what is broken, who mends it and when it is done.",
+        "languages": [
+          "C#",
+          "SQL"
+        ],
+        "source": "https://github.com/rhessinger/bugnet.git",
+        "commit": "cfab4aeacc7224425db86f0e1f94cf24e22acf2a",
+        "history": "month",
+        "licence": "Microsoft Public License"
+      },
+      {
+        "name": "brain-simulator",
+        "title": "Brain Simulator III",
+        "about": "Stores what is known as things and how they relate, and works out the rest by itself: Fido is a dog, dogs have four legs, so Fido has four.",
+        "languages": [
+          "C#",
+          "XAML",
+          "Python"
+        ],
+        "source": "https://github.com/FutureAIGuru/BrainSimIII.git",
+        "commit": "caf2187e86f06c4dde99f0155eca8412d8869ba5",
+        "history": "week",
+        "licence": "MIT"
+      },
+      {
+        "name": "ripgrep",
+        "title": "ripgrep",
+        "about": "Looks for a word in every file of a folder, and is done before you've thought of the next one.",
+        "languages": [
+          "Rust"
+        ],
+        "source": "https://github.com/BurntSushi/ripgrep.git",
+        "commit": "496a9db8afade4e21334133af92fabff15f7cf4e",
+        "history": "month",
+        "licence": "MIT or Unlicense"
+      }
     ]
   },
   {
-    "name": "how-it-moves",
-    "title": "How Live Documentation moves",
-    "about": "Three stories told in its own source: from a map to its room, into a ball, and out to the World Map.",
-    "source": "https://github.com/jfjordanfarr/Live-Documentation.git",
-    "commit": "476eda9e1baad6198fe1a1f55df528dcbc02a0ab",
-    "licence": "MIT",
-    "paths": [
-      "/*",
-      "!/AI-Agent-Workspace/"
+    "title": "To read a genome",
+    "maps": [
+      {
+        "name": "samtools",
+        "title": "SAMtools, BCFtools and HTSlib",
+        "about": "Three programs that sort, search and compare genomes, and the library they are built around. Most labs that read DNA use them.",
+        "languages": [
+          "C",
+          "Perl"
+        ],
+        "parts": [
+          {
+            "folder": "htslib",
+            "source": "https://github.com/samtools/htslib.git",
+            "commit": "0ce6f9fce842e6108b759b88b48efdf25ca43af4"
+          },
+          {
+            "folder": "samtools",
+            "source": "https://github.com/samtools/samtools.git",
+            "commit": "327f0957d44bedf8ae41e219743ed4006dea06d9"
+          },
+          {
+            "folder": "bcftools",
+            "source": "https://github.com/samtools/bcftools.git",
+            "commit": "552ac1d550ecdb465a554a3303a59d3969922a93"
+          }
+        ],
+        "history": "month",
+        "licence": "MIT"
+      },
+      {
+        "name": "bedtools",
+        "title": "bedtools",
+        "about": "Forty small tools that say where stretches of a genome overlap: which genes lie near this change, and what no sample has covered.",
+        "languages": [
+          "C++",
+          "C"
+        ],
+        "source": "https://github.com/arq5x/bedtools2.git",
+        "commit": "3c982f5292588533454ef81f68035861bd4c747f",
+        "history": "month",
+        "licence": "MIT"
+      }
+    ]
+  },
+  {
+    "title": "To look after a database, or a hundred servers",
+    "maps": [
+      {
+        "name": "dbatools",
+        "title": "dbatools",
+        "about": "More than seven hundred commands for whoever looks after SQL Server: move a database, test last night's backups, do it to a hundred servers at once.",
+        "languages": [
+          "PowerShell",
+          "SQL"
+        ],
+        "source": "https://github.com/dataplat/dbatools.git",
+        "commit": "8069dac1d20da6510a6973b4a5d32e5caa8e9d40",
+        "history": "month",
+        "licence": "MIT"
+      },
+      {
+        "name": "utplsql",
+        "title": "utPLSQL",
+        "about": "Tests for programs that live inside an Oracle database. It lives in there too, and is written in the database's own language.",
+        "languages": [
+          "Oracle PL/SQL"
+        ],
+        "source": "https://github.com/utPLSQL/utPLSQL.git",
+        "commit": "b8ed5824475c0bc2425ebaf7e82fab677503d3dd",
+        "history": "month",
+        "licence": "Apache 2.0"
+      },
+      {
+        "name": "tsqlt",
+        "title": "tSQLt",
+        "about": "Tests for programs that live inside SQL Server. A test may turn everything upside down, and afterwards nothing has happened.",
+        "languages": [
+          "SQL Server T-SQL",
+          "PowerShell",
+          "C#"
+        ],
+        "source": "https://github.com/tSQLt-org/tSQLt.git",
+        "commit": "4a921d0dacfb1d66b3db124c58158c80e5e910e6",
+        "history": "month",
+        "licence": "Apache 2.0"
+      },
+      {
+        "name": "prometheus",
+        "title": "Prometheus",
+        "about": "Asks a thousand computers how they are, every few seconds, keeps the answers and wakes somebody when one of them is unwell.",
+        "languages": [
+          "Go",
+          "TypeScript"
+        ],
+        "source": "https://github.com/prometheus/prometheus.git",
+        "commit": "cd2d6af3ef6ac7f206541a03581df807ad6aff1f",
+        "history": "month",
+        "licence": "Apache 2.0"
+      },
+      {
+        "name": "online-boutique",
+        "title": "Online Boutique",
+        "about": "A shop that sells nothing. Google wrote it to show how a dozen small programs in five languages work as one.",
+        "languages": [
+          "Go",
+          "C#",
+          "JavaScript",
+          "Python",
+          "Java"
+        ],
+        "source": "https://github.com/GoogleCloudPlatform/microservices-demo.git",
+        "commit": "097f332bca595d1fa12c1550cf993467bbf5dab3",
+        "history": "month",
+        "licence": "Apache 2.0"
+      }
+    ]
+  },
+  {
+    "title": "What other programs stand on",
+    "maps": [
+      {
+        "name": "requests",
+        "title": "Requests",
+        "about": "Fetches a web page in one line of Python. Most programs in Python that talk to the web have it.",
+        "languages": [
+          "Python"
+        ],
+        "source": "https://github.com/psf/requests.git",
+        "commit": "c184a0aa7339f34552864ca8adcd1b9b5191e9ea",
+        "history": "month",
+        "licence": "Apache 2.0"
+      },
+      {
+        "name": "json-net",
+        "title": "Json.NET",
+        "about": "Turns what a C# program knows into text that can be sent, and back again.",
+        "languages": [
+          "C#"
+        ],
+        "source": "https://github.com/JamesNK/Newtonsoft.Json.git",
+        "commit": "aa5337a19beb99e513d36c7a8c0b17fff4f4ad26",
+        "history": "month",
+        "licence": "MIT"
+      },
+      {
+        "name": "commons-lang",
+        "title": "Apache Commons Lang",
+        "about": "The small things Java itself leaves out, collected since 2002.",
+        "languages": [
+          "Java"
+        ],
+        "source": "https://github.com/apache/commons-lang.git",
+        "commit": "b27fdbfbc626a65df28591199245c06a81da8848",
+        "history": "month",
+        "licence": "Apache 2.0"
+      },
+      {
+        "name": "grape",
+        "title": "Grape",
+        "about": "A few lines of Ruby that make a program answer questions over the web.",
+        "languages": [
+          "Ruby"
+        ],
+        "source": "https://github.com/ruby-grape/grape.git",
+        "commit": "71afd688f1db46ce616d1d201bb0cf5a6527debb",
+        "history": "month",
+        "licence": "MIT"
+      },
+      {
+        "name": "libuv",
+        "title": "libuv",
+        "about": "Lets a program wait for a thousand things at once, on any system. Node.js runs on it.",
+        "languages": [
+          "C"
+        ],
+        "source": "https://github.com/libuv/libuv.git",
+        "commit": "5c835737a164b853ab290ba3aa33ae3a5be6e898",
+        "history": "month",
+        "licence": "MIT"
+      }
+    ]
+  },
+  {
+    "title": "The one they are made with",
+    "maps": [
+      {
+        "name": "live-documentation",
+        "title": "Live Documentation",
+        "about": "It looks at itself: the more than two thousand files it is made of, and how they came to be since October 2025.",
+        "languages": [
+          "TypeScript"
+        ],
+        "page": "https://jfjordanfarr.github.io/Live-Documentation/?scene",
+        "source": "https://github.com/jfjordanfarr/Live-Documentation.git",
+        "licence": "MIT"
+      }
     ]
   }
 ]
