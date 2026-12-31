@@ -1,0 +1,4 @@
+{
+  "exclude": [".repos/**", "repos/**", "board.md"],
+  "board": "board.md"
+}

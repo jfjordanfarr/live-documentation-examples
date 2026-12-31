@@ -1,0 +1,35 @@
+[
+  {
+    "name": "t3code",
+    "title": "T3 Code, an unofficial map",
+    "about": "12,308 files in 15 parts, and how they grew from February to December 2026.",
+    "source": "https://github.com/pingdotgg/t3code.git",
+    "commit": "252943f04ccfa42489759c58759fb35a6411de43",
+    "history": "week",
+    "licence": "MIT, (c) 2026 T3 Tools Inc. Not affiliated with, endorsed by or maintained by T3 Tools, Inc."
+  },
+  {
+    "name": "payments",
+    "title": "A payment, there and back",
+    "about": "Six small systems in C#, SQL and JavaScript, and the way of one payment through them.",
+    "source": "https://github.com/jfjordanfarr/Live-Documentation.git",
+    "commit": "f74b9bf30c335883499d7a71b100fc1691094a8f",
+    "folder": "tests/integration/programs/csharp/estate",
+    "licence": "MIT",
+    "paths": [
+      "/tests/integration/programs/csharp/estate/"
+    ]
+  },
+  {
+    "name": "how-it-moves",
+    "title": "How Live Documentation moves",
+    "about": "Three stories told in its own source: from a map to its room, into a ball, and out to the World Map.",
+    "source": "https://github.com/jfjordanfarr/Live-Documentation.git",
+    "commit": "476eda9e1baad6198fe1a1f55df528dcbc02a0ab",
+    "licence": "MIT",
+    "paths": [
+      "/*",
+      "!/AI-Agent-Workspace/"
+    ]
+  }
+]

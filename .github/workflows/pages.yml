@@ -1,0 +1,80 @@
+name: Build the maps and publish them
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    # The first run reads the whole past of T3 Code. Later runs find what it read in the cache.
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Get Live Documentation
+        uses: actions/checkout@v6
+        with:
+          repository: jfjordanfarr/Live-Documentation
+          ref: main
+          path: live-documentation
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: live-documentation/.nvmrc
+          cache: npm
+          cache-dependency-path: live-documentation/package-lock.json
+
+      - name: Build Live Documentation
+        working-directory: live-documentation
+        run: npm ci --ignore-scripts && npm run build
+
+      - name: Restore what was read of each history
+        id: read
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            work/*/.live-documentation/history
+          key: histories-${{ hashFiles('examples.json') }}-${{ github.run_id }}
+          restore-keys: |
+            histories-${{ hashFiles('examples.json') }}-
+            histories-
+
+      - name: Build the maps
+        run: node build.mjs
+        env:
+          LIVE_DOCUMENTATION: ${{ github.workspace }}/live-documentation
+
+      - name: Keep what was read of each history
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            work/*/.live-documentation/history
+          key: ${{ steps.read.outputs.cache-primary-key }}
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4
