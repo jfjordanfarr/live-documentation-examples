@@ -104,7 +104,7 @@ Written on December 31, 2026 from the project's own documents and from its chang
 
 #### `kubernetes`
 - Kind: tools
-- About: How many of each, and where.
+- About: What starts where, and how the parts reach each other.
 - From: `kubernetes-manifests`
 
 #### `kustomize`
@@ -177,7 +177,7 @@ Written on December 31, 2026 from the project's own documents and from its chang
 5. `protos/demo.proto`: This is where they agreed. Every question that one of them can ask another stands in this one file.
 6. `src/checkoutservice/main.go`: "Place order." Now the checkout asks six others, one after the other: cart, catalog, currency, shipping, payment, email.
 7. `checkout` to `payment`: The payment service takes the card. It is only a show, so nothing is taken.
-8. `checkout` to `email`: And at the end somebody gets a mail, written by a Python program that knows nothing of cards.
+8. `checkout` to `email`: And at the end a Python program that knows nothing of cards is asked to write the mail. In this shop it only notes that it would have.
 
 ### How it came to be
 

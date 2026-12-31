@@ -89,7 +89,7 @@ Written on December 31, 2026 from the project's own documents and from its chang
 
 #### `subversion-hooks`
 - Kind: program
-- About: A change in Subversion can close a bug.
+- About: A change in Subversion that names a bug is noted on that bug.
 - From: `src/BugNET.SubversionHooks`
 
 #### `mercurial-hook`
@@ -154,7 +154,7 @@ Written on December 31, 2026 from the project's own documents and from its chang
 3. `src/BugNET.BLL/IssueManager.cs`: The page does not know how an issue is kept. It asks here. Here it is also seen to that those who want to hear of it get a mail.
 4. `src/BugNET.DAL/DataProvider.cs`: Now somebody has to talk to a database, and this file says only what one can ask of one. That way another database could be put underneath.
 5. `src/Library/Providers/DataProviders/SqlDataProvider/SqlDataProvider.cs`: Only one ever was. This is it, for SQL Server, and it calls a procedure in the database by its name.
-6. `src/BugNET.Database/Stored Procedures/BugNet_Issue_CreateNewIssue.sql`: Here the bug becomes a line in a table. On the way it went through five languages and six folders, and one can follow it to the end.
+6. `src/BugNET.Database/Stored Procedures/BugNet_Issue_CreateNewIssue.sql`: Here the bug becomes a line in a table. On the way it went through five languages and six folders.
 7. `mail-reader`: A bug can come by mail too. It takes the same way from the rules onward.
 
 ### How it came to be
@@ -185,4 +185,4 @@ Written on December 31, 2026 from the project's own documents and from its chang
 
 #### May 2019
 
-7. `web`: The last change. What stands here now still runs in some places.
+7. `web`: The last change.
