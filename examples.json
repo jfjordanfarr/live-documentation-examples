@@ -76,8 +76,7 @@
         "title": "SAMtools, BCFtools and HTSlib",
         "about": "Three programs that sort, search and compare genomes, and the library they are built around. Most labs that read DNA use them.",
         "languages": [
-          "C",
-          "Perl"
+          "C"
         ],
         "parts": [
           {
@@ -97,7 +96,7 @@
           }
         ],
         "history": "month",
-        "licence": "MIT"
+        "licence": "MIT; the cram folder of HTSlib BSD, BCFtools MIT or GPL"
       },
       {
         "name": "bedtools",

@@ -1,65 +1,53 @@
 # Maps made with Live Documentation
 
-<a href="https://jfjordanfarr.github.io/live-documentation-examples/"><img src="https://raw.githubusercontent.com/jfjordanfarr/Live-Documentation/main/docs/films/enter.webp" width="100%" alt="The map of Live Documentation itself. From above, a white building stands on a blue field among black ones. The picture goes in through its wall, into a room full of glowing balls, into one of them, and ends on a card with the functions of one file and the lines that join it to its neighbours. Then it goes all the way out again."></a>
+“Send, button, unavailable.” How does a screen reader decide which words to say and in what order?
 
-One of these programs reads the screen aloud to people who can't see it. Another reads genomes, and another searches a whole folder for a word. Their files are public, so anybody may look at them, but a list of a few thousand file names doesn't tell you much. Here you can go in and look around.
+[Follow a button through NVDA](https://jfjordanfarr.github.io/live-documentation-examples/nvda.html?s=N4IgbiBcAsA0IGcDGBDAdlEAjAjADgDMBOFAVgGYR4UEBrKUBAFwHsAnATwZCYEsmANgFNMACRYB3AAQopWAK5NWaKbwRS2QlABMZAlvO1VETIQAcoABgC+1+MxRsm3M7yRN5mzBPYCjtoA). Choose **Next** (the right arrow) in the story panel. Step six takes you to `speech.py`, which puts the words in order. Step eight shows where the same information goes for a braille display.
 
-**[See all the maps](https://jfjordanfarr.github.io/live-documentation-examples/)**
+[![Open the NVDA map. Speech and braille have separate buildings.](nvda/picture.webp)](https://jfjordanfarr.github.io/live-documentation-examples/nvda.html)
 
-They are unofficial. The projects didn't make them, aren't connected with them and don't endorse them.
+## Two more stories
 
-## Looking around
+- [How does ripgrep find a word in a folder?](https://jfjordanfarr.github.io/live-documentation-examples/ripgrep.html?s=N4IgbiBcAsA0IGcDGBDAdlEAGAJlgHAEY4BshI8KCA1lKAgC4D2ATgJ50gMCWDANgFNMACSYB3AAQoJY1jgncEEgGZMArmhwVEDAQAcoWAL5H4jFCwac93JAzUshkELJZ8tJoA) The second stop, `ignore`, explains which files it skips.
+- [Why did thousands of lines disappear from Requests?](https://jfjordanfarr.github.io/live-documentation-examples/requests.html?s=N4IgbiBcAsA0IGcDGBDAdlEA2AnABgCYBWAUwEYB2EeFBAaylAQBcB7AJwE9GRmBLZgBsSmABKsA7gAIBU1AFsSUtlIBGI+CxIAHKNAC++zcxTtmPbXyTMAruxGQQEjoIAmIQ0A) In May 2017 this tool for fetching web pages dropped its copy of `urllib3`. It still needs that library, now installed separately.
 
-A building is a program, or a part of one, and the balls inside it are its files. Turn the mouse wheel over a building to go in, through its folders and down to a single file, where you see what it uses and what uses it. Turn the wheel back to come out. If you know a file's name you can search for it, and the picture goes there.
+**[Browse the gallery](https://jfjordanfarr.github.io/live-documentation-examples/)** for 17 unofficial maps of open-source projects and a link to Live Documentation itself.
 
-Most of these programs have been worked on for years, and their maps know it. Press play at the bottom to watch one grow, with the sound on if you like, since every file has a note of its own.
+## Explore a map
 
-## Keeping one
+Open a map from the gallery. Turn the mouse wheel over a white building to go inside, then over a file to see what it uses and what uses it. Turn the wheel back to come out. Dark buildings represent things outside the scan.
 
-Every map is a single HTML file. **Keep the file**, under the map, downloads it, and from then on it opens with a double-click, even without the internet.
+The triangle beside a number at the top opens **Stories**. Press play at the bottom to see the project change over time. Turn on **Sound** to hear the changes. Send a link with **Share view**.
 
-For a map of your own, take [the empty scanner](https://jfjordanfarr.github.io/live-documentation-examples/live-documentation-scanner.html), which is a file like that too. Open it in Chrome or Edge and choose a folder. It's read on your computer and sent nowhere.
+Large maps can be slow to open. Check the size beside **Keep the file** in the gallery. Click it to save an HTML copy for offline use. **Take the empty one** downloads a [scanner](https://jfjordanfarr.github.io/live-documentation-examples/live-documentation-scanner.html) instead. Open it in Chrome or Edge to map your own folder. Your files stay on your computer.
 
-## Making them yourself
+## Where the maps come from
 
-With Git and Node.js 26, get [Live Documentation](https://github.com/jfjordanfarr/Live-Documentation) and build it once. This makes the map of Requests, a small Python library:
+[Live Documentation](https://github.com/jfjordanfarr/Live-Documentation) reads the public files without building or running the programs. [NVDA's board](nvda/board.md) shows how the layout and stories are added. The gallery links to the source versions and lists their licenses.
+
+## Build a map
+
+Build the Requests map with Git, Node.js 26 and Bash.
 
 ```bash
 git clone --filter=blob:none --sparse https://github.com/jfjordanfarr/Live-Documentation.git
 git clone https://github.com/jfjordanfarr/live-documentation-examples.git
-cd Live-Documentation && git sparse-checkout add packages scripts
-npm ci --ignore-scripts && npm run build
+cd Live-Documentation
+git sparse-checkout add packages scripts
+npm ci --ignore-scripts
+npm run build
 cd ../live-documentation-examples
 LIVE_DOCUMENTATION=../Live-Documentation node build.mjs requests
 ```
 
-After some minutes it lies in `site/requests.html`. Without a name, `build.mjs` makes all of them, and since it downloads every project with its whole past first, that takes a while: T3 Code alone is 2.8 GB.
+Open `site/requests.html`. The build can overwrite changes in `work/`. Omitting `requests` builds the whole collection and can use several gigabytes of disk space.
 
-## Adding one
+## Add a map
 
-A map begins as an entry in [examples.json](examples.json), under the heading where it belongs:
+Copy the Requests entry in [examples.json](examples.json). Fill in the new project's details, including its exact commit and `licence`. Set `history` to `day`, `week` or `month`, or omit it to map only that version. For several repositories, see `parts` under `samtools`.
 
-```json
-{
-  "name": "requests",
-  "title": "Requests",
-  "about": "One sentence on what the software does.",
-  "languages": ["Python"],
-  "source": "https://github.com/psf/requests.git",
-  "commit": "c184a0aa7339f34552864ca8adcd1b9b5191e9ea",
-  "history": "month",
-  "licence": "Apache 2.0"
-}
-```
+A folder named after the entry can hold a [board.md](t3code/board.md) and [settings.json](t3code/settings.json). If you supply both, set `"board": "board.md"` and include `"board.md"` in `"exclude"` to keep it out of the file list.
 
-`commit` is the version that gets read. `history` says whether the past is told by the `day`, the `week` or the `month`, and a map without it has no past.
+Run the build with the new name. The [publishing workflow](.github/workflows/pages.yml) lists the maps that built successfully.
 
-That's enough for a map. If it needs more, make a folder with the same name. In it, `board.md` says which buildings there are, where they stand and what story they tell ([as here](t3code/board.md)), and `settings.json` says which files to leave out ([as here](t3code/settings.json)). Where you write both, the settings have to name the board, as that example does. Then run `node build.mjs` with the name, as above, and look at what comes out.
-
-Once a change reaches `main`, [a GitHub workflow](.github/workflows/pages.yml) builds the maps and publishes the page.
-
-## Whose code it is
-
-It belongs to the people who wrote it. None of it is copied into this repository, and none of it is built or run: a map holds names, comments and connections read from the public source. Under each map stand its licence and a link to the exact version that was read.
-
-What is in this repository is MIT licensed.
+This repository is [MIT licensed](LICENSE). Each project keeps its own license.

@@ -128,7 +128,7 @@ _No connections declared_
 4. `searcher`: Each file is read in large pieces, and the question is first whether the word is in the piece at all. Lines are only looked for once it is.
 5. `crates/matcher/src/lib.rs`: What a pattern is, the searcher does not know. It only knows this file, which says what one can ask of any pattern engine.
 6. `regex`: So there can be two engines. This one is the usual one.
-7. `crates/printer/src/standard.rs`: What was found is shown with the file's name, the line and the word in colour. No file here uses more of the others.
+7. `crates/printer/src/standard.rs`: What was found is shown with the file's name, the line and the word in colour.
 
 ### How it came to be
 

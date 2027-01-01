@@ -49,6 +49,8 @@ function joined(git, parts) {
   git.with(`reset refs/heads/joined\n\n${stream}\ndone\n`, "fast-import", "--quiet", "--force", "--done"); return "refs/heads/joined";
 }
 
+/** Lists of people, often with their e-mail addresses. They are on the map as files, and their text stays where it is published. */
+const PEOPLE = ["AUTHORS", "CONTRIBUTORS", "MAINTAINERS"].flatMap(name => [`**/${name}*`, `**/${name.toLowerCase()}*`]);
 /** The empty scanner, as every map here knows it. */
 const SCANNER = "live-documentation-scanner.html";
 const until = process.argv.includes("--scan-only") ? 1 : process.argv.includes("--history-only") ? 2 : 3;
@@ -68,7 +70,8 @@ if (!process.argv.includes("--index")) {
       run("git", ["-C", checkout, "checkout", "--quiet", "--force", "--detach", parts.length > 1 ? joined(git, parts) : commit]);
     }
     const board = existsSync(path.join(here, name, "board.md")); if (board) cpSync(path.join(here, name, "board.md"), path.join(root, "board.md"));
-    if (existsSync(path.join(here, name, "settings.json"))) cpSync(path.join(here, name, "settings.json"), path.join(root, ".live-documentation.config.json")); else writeFileSync(path.join(root, ".live-documentation.config.json"), JSON.stringify(board ? { board: "board.md", exclude: ["board.md"] } : {}));
+    const own = path.join(here, name, "settings.json"), settings = existsSync(own) ? JSON.parse(readFileSync(own, "utf8")) : board ? { board: "board.md", exclude: ["board.md"] } : {};
+    writeFileSync(path.join(root, ".live-documentation.config.json"), JSON.stringify({ ...settings, bundleExclude: [...settings.bundleExclude ?? [], ...PEOPLE] }, null, 2));
     if (!ready) live("scan", "--workspace", root);
     if (until < 2) continue;
     if (history && !ready) live("scan", "history", "--workspace", root, "--step", history, "--no-authors", ...(process.env.JOBS ? ["--jobs", process.env.JOBS] : []));
@@ -87,7 +90,7 @@ mkdirSync(path.join(site, "pictures"), { recursive: true });
 const card = ({ name, title, about, languages, source, commit, page, parts = [{ source, commit }], licence }) => {
   const [shown, inside] = ["picture", "inside"].map(which => { const picture = path.join(here, name, `${which}.webp`), there = existsSync(picture); if (there) cpSync(picture, path.join(site, "pictures", `${name}${which === "inside" ? "-inside" : ""}.webp`)); return there; });
   const from = parts.map(part => `<a href="${safe(part.source.replace(/\.git$/u, ""))}${part.commit ? `/tree/${part.commit}` : ""}">${parts.length > 1 ? safe(part.folder) : "source"}</a>`).join(", ");
-  return `<li>\n  <a class="map" href="${page ? safe(page) : `./${name}.html`}">${shown ? `<img src="./pictures/${name}.webp" alt="" loading="lazy" width="640" height="400">` : ""}${inside ? `<img class="inside" src="./pictures/${name}-inside.webp" alt="" loading="lazy" width="640" height="400">` : ""}<strong>${safe(title)}</strong><span>${safe(about)}</span></a>\n  <small>${languages.map(safe).join(", ")}. ${page ? "" : `<a href="./${name}.html" download>Keep the file</a> (${size(name)}). `}Its ${from}: ${safe(licence)}.</small>\n</li>`;
+  return `<li>\n  <a class="map" href="${page ? safe(page) : `./${name}.html`}">${shown ? `<img src="./pictures/${name}.webp" alt="" loading="lazy" width="640" height="400">` : ""}${inside ? `<img class="inside" src="./pictures/${name}-inside.webp" alt="" loading="lazy" width="640" height="400">` : ""}<strong>${safe(title)}</strong><span>${safe(about)}</span></a>\n  <small>${languages.map(safe).join(", ")}. ${page ? "" : `<a href="./${name}.html" download>Keep the file</a> (${size(name)}). `}Its ${from}: ${safe(licence.replace(/\.$/u, ""))}.</small>\n</li>`;
 };
 const groups = [...new Set(there.map(({ group }) => group.title))].map(title => `<h2>${safe(title)}</h2>\n<ul>\n${there.filter(({ group }) => group.title === title).map(card).join("\n")}\n</ul>`);
 writeFileSync(path.join(site, "index.html"), readFileSync(path.join(here, "index.html"), "utf8").replace("<!-- examples -->", () => groups.join("\n")).replace("<!-- size of the scanner -->", () => made(SCANNER.replace(/\.html$/u, "")) ? ` (${size(SCANNER.replace(/\.html$/u, ""))})` : ""));
