@@ -89,9 +89,9 @@ Written on December 31, 2026 from the project's own documents and from its chang
 ### How a genome is read
 
 1. `a-sequencer`: A human genome has three billion letters. The machine reads it in short pieces, many times over, and what comes out is a very large file.
-2. `samtools/bamtk.c`: Somebody types `samtools sort` or `samtools view`. This file knows every such word and calls the file that does it. It leads to 36 others.
+2. `samtools/bamtk.c`: Somebody types `samtools sort` or `samtools view`. This file knows every such word and calls the file that does it. It leads to 40 others.
 3. `htslib/sam.c`: The file with the pieces is opened here. One piece is one line: which letters, where in the genome, how sure the machine was.
-4. `htslib/hts.c`: Whether a file is packed, lies on this computer or on the other side of the world, is found out here, so that nobody else has to ask. 89 files use this one.
+4. `htslib/hts.c`: Whether a file is packed, lies on this computer or on the other side of the world, is found out here, so that nobody else has to ask. 200 files use this one.
 5. `cram`: A whole genome can fill a hundred gigabytes. CRAM writes down only where it differs from the usual genome, which saves a good part of that.
 6. `samtools/bam_plcmd.c`: Now all pieces that cover one letter can be laid one under another. Where most of them say something else than the usual genome, this person differs there.
 7. `bcftools/mcall.c`: Whether it is a real difference or a mistake of the machine is weighed here.

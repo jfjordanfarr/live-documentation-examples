@@ -88,7 +88,7 @@ _No connections declared_
 ### What stands where
 
 1. `header`: A program that uses libuv sees one file, uv.h, and it looks the same whatever computer it runs on.
-2. `include/uv.h`: 341 of the 456 files here use it. It promises timers, files, sockets, processes, and one loop that waits for all of them.
+2. `include/uv.h`: 338 of the 502 files here use it. It promises timers, files, sockets, processes, and one loop that waits for all of them.
 3. `unix`: Behind the promise there are two halves. This one keeps it on Linux and macOS.
 4. `win`: And this one on Windows, where nearly everything has to be done another way.
 5. `src/unix/core.c`: `uv_run` is in here, the loop itself. It looks whether a timer is due, asks the system what has happened since, calls whoever waited for it, and goes round again.
